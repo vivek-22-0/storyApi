@@ -1,0 +1,19 @@
+
+
+const mainHandler = (app, db) => {
+    app.get('/stories', async (req, res) => {
+        const limit = req.query.limit || 10;
+        const category = req.query.category || 'random'
+        const page = req.query.page || 1
+        res.send("stories")
+    })
+    app.get('/stories/search', async (req, res) => {
+        const limit = req.query.limit || 10;
+        const category = req.query.category || 'random'
+        const page = req.query.page || 1
+        const search = req.query.p || 'random'
+        res.send("stories/search")
+    })
+}
+
+export default mainHandler;
