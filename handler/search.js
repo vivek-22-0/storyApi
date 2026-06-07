@@ -1,6 +1,5 @@
-import databse from "../config/database.js";
+import { db } from "../config/database.js";
 
-const { db } = await databse()
 
 const search = async (req, res) => {
     const limit = req.query.limit || 10;

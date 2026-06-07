@@ -1,17 +1,16 @@
 import express from 'express'
-import dotenv from 'dotenv'
-import databse from './config/database.js'
+import 'dotenv/config'
+import { client } from './config/database.js'
 import mainHandler from './handler/mainHandler'
 
-dotenv.config()
+// dotenv.config()
 
 const app = express()
-const { client } = await databse()
 
 
 console.log(process.env.PORT)
 
-mainHandler(app, db)
+mainHandler(app)
 
 app.listen(process.env.PORT, (err) => {
     if(err) {
