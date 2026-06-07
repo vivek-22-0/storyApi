@@ -1,19 +1,29 @@
+import search from "./search.js";
+import stories from "./stories.js";
 
 
-const mainHandler = (app, db) => {
-    app.get('/stories', async (req, res) => {
-        const limit = req.query.limit || 10;
-        const category = req.query.category || 'random'
-        const page = req.query.page || 1
-        res.send("stories")
+const mainHandler = (app) => {
+
+    app.get('/stories', stories)
+
+    app.get('/stories/search', search)
+
+    
+
+    app.use((req, res) => {
+        res.status(404).json({
+            sucess:false,
+            message:"Rout not found"
+        })
     })
-    app.get('/stories/search', async (req, res) => {
-        const limit = req.query.limit || 10;
-        const category = req.query.category || 'random'
-        const page = req.query.page || 1
-        const search = req.query.p || 'random'
-        res.send("stories/search")
+
+    app.use((err, req, res, next) => {
+        res.status(500).json({
+            sucess:false,
+            message:err.message
+        })
     })
+
 }
 
 export default mainHandler;

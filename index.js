@@ -6,7 +6,7 @@ import mainHandler from './handler/mainHandler'
 dotenv.config()
 
 const app = express()
-const { client, db } = await databse()
+const { client } = await databse()
 
 
 console.log(process.env.PORT)
