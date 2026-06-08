@@ -5,7 +5,6 @@ import { db } from "../config/database.js";
 const stories = async (req, res) => {
     const limit = Number(req.query.limit) || 10;
     const category = req.query.category || 'random'
-    const page = Number(req.query.page) || 1
 
     if (limit > 20) {
         return res.status(400).json({
@@ -25,7 +24,7 @@ const stories = async (req, res) => {
 
     res.json({
         sucess: true,
-        message: "story fiund",
+        message: "story found",
         storyCount: result.length,
         stories: result
     })
