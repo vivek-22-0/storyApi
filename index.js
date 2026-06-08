@@ -2,6 +2,7 @@ import express from 'express'
 import 'dotenv/config'
 import { client } from './config/database.js'
 import mainHandler from './handler/mainHandler'
+import cors from 'cors'
 
 // dotenv.config()
 
