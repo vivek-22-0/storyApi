@@ -7,6 +7,8 @@ import mainHandler from './handler/mainHandler'
 
 const app = express()
 
+app.use(cors())
+
 
 console.log(process.env.PORT)
 

@@ -4,6 +4,13 @@ import stories from "./stories.js";
 
 const mainHandler = (app) => {
 
+    app.get('/', (req, res) => {
+        res.json({
+            sucess:true,
+            message:" get /stories"
+        })
+    })
+
     app.get('/stories', stories)
 
     app.get('/stories/search', search)
